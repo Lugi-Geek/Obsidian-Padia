@@ -1,0 +1,189 @@
+/* Infobox ---------------------------------------------------------------- */
+
+.padia-infobox {
+	--padia-accent: #cee0f2;
+	--padia-accent-text: #202122;
+	/* Keeps the box clickable where the lines of the editor run underneath it. */
+	position: relative;
+	z-index: 1;
+	float: right;
+	clear: right;
+	box-sizing: border-box;
+	width: 280px;
+	margin: 0 0 1em 1.5em;
+	padding: 4px;
+	border: 1px solid var(--background-modifier-border-hover);
+	background-color: var(--background-primary-alt);
+	color: var(--text-normal);
+	font-size: var(--font-smaller);
+	line-height: 1.45;
+}
+
+.theme-dark .padia-infobox {
+	--padia-accent: #2f435a;
+	--padia-accent-text: #eaecf0;
+}
+
+.padia-infobox.is-theme-accent {
+	--padia-accent: var(--interactive-accent);
+	--padia-accent-text: var(--text-on-accent);
+}
+
+.is-narrow > .padia-infobox {
+	float: none;
+	width: 100%;
+	margin: 0 0 1em;
+}
+
+/*
+ * In Live Preview, Obsidian clips code blocks, which keeps the text from flowing
+ * around the box. Obsidian's own rule uses !important, so this one has to as well.
+ */
+.markdown-source-view.mod-cm6 .cm-content > .cm-preview-code-block.cm-lang-infobox {
+	contain: none !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-embed-block.cm-lang-infobox:hover {
+	overflow: visible;
+	box-shadow: none;
+}
+
+.padia-infobox p {
+	margin: 0;
+}
+
+.padia-infobox-title {
+	padding: 6px 8px;
+	background-color: var(--padia-accent);
+	color: var(--padia-accent-text);
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-bold);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.padia-infobox-image {
+	margin: 8px 4px;
+	text-align: center;
+}
+
+.padia-infobox-image img {
+	display: block;
+	max-width: 100%;
+	max-height: 360px;
+	margin: 0 auto;
+}
+
+.padia-infobox-image figcaption {
+	margin-top: 4px;
+	color: var(--text-muted);
+	font-size: var(--font-smallest);
+}
+
+.padia-infobox .padia-infobox-table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.padia-infobox .padia-infobox-table :is(tr, th, td) {
+	border: none;
+	background: none;
+	font-size: inherit;
+}
+
+.padia-infobox .padia-infobox-table :is(th, td) {
+	padding: 4px 6px;
+	text-align: start;
+	vertical-align: top;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.padia-infobox .padia-infobox-table th {
+	width: 38%;
+	color: inherit;
+	font-weight: var(--font-semibold);
+	hyphens: auto;
+}
+
+.padia-infobox .padia-infobox-table .padia-infobox-section {
+	width: auto;
+	background-color: var(--background-modifier-hover);
+	text-align: center;
+}
+
+/* Index ------------------------------------------------------------------ */
+
+.padia-index-count {
+	color: var(--text-muted);
+	font-size: var(--font-smaller);
+}
+
+.padia-index-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 8px 0;
+}
+
+.padia-index-nav .padia-index-letter {
+	min-width: 28px;
+	height: 28px;
+	padding: 0 8px;
+}
+
+.padia-index-group {
+	margin-top: 1em;
+}
+
+.padia-index-heading {
+	padding-bottom: 2px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	font-size: var(--h4-size);
+	font-weight: var(--font-semibold);
+}
+
+.padia-index .padia-index-list {
+	margin: 8px 0 0;
+	padding-inline-start: 1.4em;
+	columns: 200px;
+	column-gap: 2em;
+}
+
+.padia-index-list li {
+	break-inside: avoid;
+}
+
+/* Settings --------------------------------------------------------------- */
+
+.padia-templates .setting-item {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.padia-templates textarea {
+	width: 100%;
+	font-family: var(--font-monospace);
+}
+
+/* Messages and dialogs --------------------------------------------------- */
+
+.padia-message {
+	padding: 8px;
+	color: var(--text-muted);
+	font-size: var(--font-smaller);
+}
+
+.padia-modal-status {
+	margin: 12px 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	overflow-wrap: anywhere;
+}
+
+.padia-modal-status.is-error {
+	color: var(--text-error);
+}

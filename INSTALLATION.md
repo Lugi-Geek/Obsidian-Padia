@@ -4,9 +4,11 @@
 
 Padia wird pro Vault installiert. Node.js oder das Terminal sind dafür nicht nötig.
 
+Eigene Anleitungen mit Installationsskript: **[macOS](INSTALLATION_MACOS.md)** · **[Linux](INSTALLATION_LINUX.md)**. Die folgenden Schritte gelten für alle Systeme, auch für Windows.
+
 ## 1. Voraussetzungen
 
-- Obsidian 1.8.7 oder neuer.
+- Obsidian 1.13.0 oder neuer.
 - Ein Vault, der mindestens einmal in Obsidian geöffnet wurde. Erst dann gibt es darin den Ordner `.obsidian`.
 
 ## 2. Plugin-Ordner im Vault öffnen
@@ -31,10 +33,11 @@ Kopieren Sie den Ordner [`install/padia`](install/padia) nach `.obsidian/plugins
     └── plugins/
         └── padia/
             ├── main.js
-            └── manifest.json
+            ├── manifest.json
+            └── styles.css
 ```
 
-Beide Dateien müssen direkt in `padia/` liegen, nicht in einem weiteren Unterordner. Starten Sie Obsidian danach neu.
+Alle drei Dateien müssen direkt in `padia/` liegen, nicht in einem weiteren Unterordner. Starten Sie Obsidian danach neu.
 
 ## 4. Plugin aktivieren
 
@@ -50,19 +53,21 @@ Beide Dateien müssen direkt in `padia/` liegen, nicht in einem weiteren Unteror
 
 [![Schalter neben Padia](bilder/aktivieren/3-einschalten_de.png)](bilder/aktivieren/3-einschalten_de.png)
 
-## 5. Funktion testen
+## 5. Ersten Artikel anlegen
 
-Öffnen Sie die Befehlspalette mit `Strg` + `P` (macOS: `Cmd` + `P`), geben Sie „Padia“ ein und wählen Sie **Padia: Test ausführen**.
+Öffnen Sie die Befehlspalette mit `Strg` + `P` (macOS: `Cmd` + `P`), geben Sie „Padia“ ein und wählen Sie **Padia: Neuen Wiki-Artikel erstellen**.
 
 [![Befehlspalette](bilder/aktivieren/4-befehl_de.png)](bilder/aktivieren/4-befehl_de.png)
 
-Oben rechts erscheint die Meldung „Padia 0.1.0 läuft.“
+Geben Sie einen Titel ein, wählen Sie Thema und Artikel-Typ und klicken Sie auf **Erstellen**.
 
-[![Meldung](bilder/aktivieren/5-meldung_de.png)](bilder/aktivieren/5-meldung_de.png)
+[![Assistent](bilder/aktivieren/5-assistent_de.png)](bilder/aktivieren/5-assistent_de.png)
+
+Wie Sie Infoboxen und Übersichten verwenden, steht im [README](README.md#verwendung).
 
 ## 6. Update
 
-Ersetzen Sie `main.js` und `manifest.json` durch die neuen Dateien und starten Sie Obsidian neu.
+Ersetzen Sie `main.js`, `manifest.json` und `styles.css` durch die neuen Dateien und starten Sie Obsidian neu. Die Datei `data.json` enthält Ihre Einstellungen und bleibt erhalten.
 
 **Umstieg vom Testordner `obsidian-padia`:** Das Plugin hiess früher „Obsidian-padia“. Schalten Sie die alte Version aus, löschen Sie den Ordner `.obsidian/plugins/obsidian-padia` und installieren Sie Padia wie oben beschrieben.
 
@@ -77,3 +82,5 @@ Schalten Sie Padia unter **Externe Erweiterungen** aus und löschen Sie den Ordn
 | „Failed to load plugin“ oder eine ähnliche Meldung beim Einschalten | Meist fehlt `main.js`. Prüfen Sie, ob die Datei direkt in `.obsidian/plugins/padia/` liegt. |
 | Padia erscheint nicht in der Liste | Prüfen Sie, ob `manifest.json` direkt in `padia/` liegt, und starten Sie Obsidian neu. |
 | Der Befehl fehlt in der Befehlspalette | Prüfen Sie, ob Padia eingeschaltet ist. |
+| Die Infobox erscheint ohne Rahmen und Farben | `styles.css` fehlt in `padia/`. |
+| Padia lässt sich nicht aktivieren, weil Obsidian zu alt ist | Aktualisieren Sie Obsidian auf Version 1.13.0 oder neuer. |
