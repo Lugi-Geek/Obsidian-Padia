@@ -1,0 +1,10 @@
+{
+	"id": "padia",
+	"name": "Padia",
+	"version": "0.5.0",
+	"minAppVersion": "1.13.0",
+	"description": "Turn your vault into a multi-topic, encyclopedia-style reference with infoboxes, article templates and topic indexes.",
+	"author": "Technik-Geek",
+	"authorUrl": "https://github.com/Technik-Geek",
+	"isDesktopOnly": false
+}
